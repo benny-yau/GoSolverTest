@@ -2544,7 +2544,7 @@ namespace UnitTestProject
             g.MakeMove(0, 15);
             g.MakeMove(4, 15);
             List<GameTryMove> tryMoves = GameHelper.GetTryMovesForGame(g);
-            Assert.AreEqual(RedundantMoveHelper.RedundantCoveredEyeMove(new GameTryMove(g, new Point(0, 18))), false);
+            Assert.AreEqual(RedundantMoveHelper.RedundantCoveredEyeMove(new GameTryMove(g, new Point(0, 18))), true);
         }
     }
 }

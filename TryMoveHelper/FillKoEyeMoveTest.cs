@@ -1519,5 +1519,33 @@ namespace UnitTestProject
             Assert.AreEqual(RedundantMoveHelper.FillKoEyeMove(new GameTryMove(g, new Point(0, 16))), false);
             Assert.AreEqual(GameHelper.GetTryMovesForGame(g).FirstOrDefault(t => t.Move.Equals(new Point(0, 16))) != null, true);
         }
+
+        /*
+ 10 . X . . . . . . . . . . . . . . . . . 
+ 11 . . X X X . . . . . . . . . . . . . . 
+ 12 O O O O X . . . . . . . . . . . . . . 
+ 13 O X X X O O O . . . . . . . . . . . . 
+ 14 O O O X X . . . . . . . . . . . . . . 
+ 15 O . O X . . O . . . . . . . . . . . . 
+ 16 O O X X X X . O . . . . . . . . . . . 
+ 17 X X O O O X O . . . . . . . . . . . . 
+ 18 . X . O . O . . . . . . . . . . . . .
+        */
+        [TestMethod]
+        public void FillKoEyeMoveTest_20261124_7()
+        {
+            Game g = DailyGoProblems.Scenario_20261124_7();
+            g.MakeMove(1, 15);
+            g.MakeMove(1, 14);
+            g.MakeMove(2, 16);
+            g.MakeMove(1, 16);
+            g.MakeMove(1, 17);
+            g.MakeMove(0, 16);
+            g.MakeMove(0, 17);
+            g.MakeMove(0, 15);
+            g.MakeMove(1, 18);
+            Assert.AreEqual(RedundantMoveHelper.FillKoEyeMove(new GameTryMove(g, new Point(4, 18))), false);
+            Assert.AreEqual(GameHelper.GetTryMovesForGame(g).FirstOrDefault(t => t.Move.Equals(new Point(4, 18))) != null, true);
+        }
     }
 }

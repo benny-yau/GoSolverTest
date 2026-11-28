@@ -12762,6 +12762,97 @@ namespace UnitTestProject
             Assert.AreEqual(GameHelper.GetTryMovesForGame(g).FirstOrDefault(t => t.Move.Equals(new Point(3, 18))) != null, true);
         }
 
+        /*
+ 10 . X . . . . . . . . . . . . . . . . . 
+ 11 . . X X X . . . . . . . . . . . . . . 
+ 12 O O O O X . . . . . . . . . . . . . . 
+ 13 O X X X O O O . . . . . . . . . . . . 
+ 14 O O O X X . . . . . . . . . . . . . . 
+ 15 O . O X . . O . . . . . . . . . . . . 
+ 16 . O X X X X . O . . . . . . . . . . . 
+ 17 . X O O O X O . . . . . . . . . . . . 
+ 18 . . . O . O . . . . . . . . . . . . . 
+        */
+        [TestMethod]
+        public void DailyGoProblems_20261124_7()
+        {
+            Game g = Scenario_20261124_7();
+            g.MakeMove(1, 15);
+            g.MakeMove(1, 14);
+            g.MakeMove(2, 16);
+            g.MakeMove(1, 16);
+            g.MakeMove(1, 17);
+            g.MakeMove(0, 15);
+            Assert.AreEqual(RedundantMoveHelper.SuicidalRedundantMove(new GameTryMove(g, new Point(0, 18))), false);
+            Assert.AreEqual(GameHelper.GetTryMovesForGame(g).FirstOrDefault(t => t.Move.Equals(new Point(0, 18))) != null, true);
+        }
+
+        /*
+ 10 . X . . . . . . . . . . . . . . . . . 
+ 11 . . X X X . . . . . . . . . . . . . . 
+ 12 O O O O X . . . . . . . . . . . . . . 
+ 13 O X X X O O O . . . . . . . . . . . . 
+ 14 O . O X X . . . . . . . . . . . . . . 
+ 15 . . O X . . O . . . . . . . . . . . . 
+ 16 . . . X X X . O . . . . . . . . . . . 
+ 17 . . O O O X O . . . . . . . . . . . . 
+ 18 . . . O . O . . . . . . . . . . . . .
+         */
+        public static Game Scenario_20261124_7()
+        {
+            var gi = new GameInfo(SurviveOrKill.KillWithKo, Content.Black);
+            Game g = new Game(gi);
+            g.SetupMove(0, 12, Content.White);
+            g.SetupMove(0, 13, Content.White);
+            g.SetupMove(0, 14, Content.White);
+            g.SetupMove(1, 10, Content.Black);
+            g.SetupMove(1, 12, Content.White);
+            g.SetupMove(1, 13, Content.Black);
+            g.SetupMove(2, 11, Content.Black);
+            g.SetupMove(2, 12, Content.White);
+            g.SetupMove(2, 13, Content.Black);
+            g.SetupMove(2, 14, Content.White);
+            g.SetupMove(2, 15, Content.White);
+            g.SetupMove(2, 17, Content.White);
+            g.SetupMove(3, 11, Content.Black);
+            g.SetupMove(3, 12, Content.White);
+            g.SetupMove(3, 13, Content.Black);
+            g.SetupMove(3, 14, Content.Black);
+            g.SetupMove(3, 15, Content.Black);
+            g.SetupMove(3, 16, Content.Black);
+            g.SetupMove(3, 17, Content.White);
+            g.SetupMove(3, 18, Content.White);
+            g.SetupMove(4, 11, Content.Black);
+            g.SetupMove(4, 12, Content.Black);
+            g.SetupMove(4, 13, Content.White);
+            g.SetupMove(4, 14, Content.Black);
+            g.SetupMove(4, 16, Content.Black);
+            g.SetupMove(4, 17, Content.White);
+            g.SetupMove(5, 13, Content.White);
+            g.SetupMove(5, 16, Content.Black);
+            g.SetupMove(5, 17, Content.Black);
+            g.SetupMove(5, 18, Content.White);
+            g.SetupMove(6, 13, Content.White);
+            g.SetupMove(6, 15, Content.White);
+            g.SetupMove(6, 17, Content.White);
+            g.SetupMove(7, 16, Content.White);
+            g.GameInfo.targetPoints.Add(new Point(3, 12));
+            for (int x = 0; x <= 5; x++)
+            {
+                for (int y = 13; y <= 18; y++)
+                    gi.movablePoints.Add(new Point(x, y));
+            }
+            gi.movablePoints.Add(new Point(6, 18));
+            gi.killMovablePoints.AddRange(gi.movablePoints);
+            gi.movablePoints.Add(new Point(6, 14));
+            gi.movablePoints.Add(new Point(6, 16));
+            gi.movablePoints.Add(new Point(7, 18));
+            gi.killMovablePoints.Add(new Point(0, 11));
+            gi.killMovablePoints.Add(new Point(1, 11));
+            gi.survivalPoints.Add(new Point(3, 16));
+            return g;
+        }
+
         public static Game SearchAnswer(Game g)
         {
             Game.SearchAnswer = true;
