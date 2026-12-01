@@ -684,5 +684,66 @@ namespace UnitTestProject
             Point move = g.Board.LastMove.Value;
             Assert.AreEqual(moveResult.HasFlag(ConfirmAliveResult.Dead), true);
         }
+
+        /*
+ 10 . X . . . . . . . . . . . . . . . . . 
+ 11 . . X X X . . . . . . . . . . . . . . 
+ 12 O O O O X . . . . . . . . . . . . . . 
+ 13 O X X X O O O . . . . . . . . . . . . 
+ 14 O X . X X . . . . . . . . . . . . . . 
+ 15 O X . X . O O . . . . . . . . . . . . 
+ 16 O O X X X X . O . . . . . . . . . . . 
+ 17 O X O O O X O . . . . . . . . . . . . 
+ 18 . X . O . O . . . . . . . . . . . . . 
+        */
+        [TestMethod]
+        public void SpecificNeutralMoveTest_20261124_7()
+        {
+            Game g = DailyGoProblems.Scenario_20261124_7();
+            g.MakeMove(1, 15);
+            g.MakeMove(1, 16);
+            g.MakeMove(1, 14);
+            g.MakeMove(0, 15);
+            g.MakeMove(2, 16);
+            g.MakeMove(5, 15);
+            g.MakeMove(1, 17);
+            g.MakeMove(0, 16);
+            g.MakeMove(1, 18);
+            g.MakeMove(0, 17);
+            List<GameTryMove> tryMoves = GameHelper.GetTryMovesForGame(g);
+            GameTryMove tryMove = new GameTryMove(g, new Point(0, 11));
+            GameTryMove resultMove = RedundantMoveHelper.GetSpecificNeutralMove(g, new List<GameTryMove>() { tryMove });
+            Assert.AreEqual(resultMove != null, true);
+        }
+        /*
+ 10 . X . . . . . . . . . . . . . . . . . 
+ 11 . . X X X . . . . . . . . . . . . . . 
+ 12 O O O O X . . . . . . . . . . . . . . 
+ 13 O X X X O O O . . . . . . . . . . . . 
+ 14 O O O X X O . . . . . . . . . . . . . 
+ 15 O . O X . . O . . . . . . . . . . . . 
+ 16 O O X X X X . O . . . . . . . . . . . 
+ 17 X X O O O X O . . . . . . . . . . . . 
+ 18 . X . O . O . . . . . . . . . . . . . 
+        */
+        [TestMethod]
+        public void SpecificNeutralMoveTest_20261124_7_2()
+        {
+            Game g = DailyGoProblems.Scenario_20261124_7();
+            g.MakeMove(1, 15);
+            g.MakeMove(1, 14);
+            g.MakeMove(2, 16);
+            g.MakeMove(1, 16);
+            g.MakeMove(1, 17);
+            g.MakeMove(0, 16);
+            g.MakeMove(0, 17);
+            g.MakeMove(0, 15);
+            g.MakeMove(1, 18);
+            g.MakeMove(5, 14);
+            List<GameTryMove> tryMoves = GameHelper.GetTryMovesForGame(g);
+            GameTryMove tryMove = new GameTryMove(g, new Point(0, 11));
+            GameTryMove resultMove = RedundantMoveHelper.GetSpecificNeutralMove(g, new List<GameTryMove>() { tryMove });
+            Assert.AreEqual(resultMove != null, true);
+        }
     }
 }

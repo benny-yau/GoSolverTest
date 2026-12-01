@@ -843,34 +843,40 @@ namespace UnitTestProject
 
         /*
  10 . X . . . . . . . . . . . . . . . . . 
- 11 . X X X X . . . . . . . . . . . . . . 
+ 11 X X X X X . . . . . . . . . . . . . . 
  12 O O O O X . . . . . . . . . . . . . . 
  13 O X X X O O O . . . . . . . . . . . . 
- 14 O X . X X O . . . . . . . . . . . . . 
- 15 O X . X X O O . . . . . . . . . . . . 
+ 14 O X . X X X . . . . . . . . . . . . . 
+ 15 O X . X O O O . . . . . . . . . . . . 
  16 O X X X X X . O . . . . . . . . . . . 
  17 O O O O O X O . . . . . . . . . . . . 
- 18 . X . O . O . . . . . . . . . . . . .
+ 18 . X . O . O O O . . . . . . . . . . .
         */
         [TestMethod]
         public void RedundantNonSuicidalMoveTest_20261124_7()
         {
             Game g = DailyGoProblems.Scenario_20261124_7();
             g.MakeMove(2, 16);
+            Assert.AreEqual(RedundantMoveHelper.RedundantNonSuicidalMove(new GameTryMove(g, new Point(1, 17))), false);
             g.MakeMove(1, 17);
+            g.MakeMove(1, 15);
+            g.MakeMove(0, 15);
             g.MakeMove(1, 16);
             g.MakeMove(0, 16);
             g.MakeMove(1, 14);
             g.MakeMove(5, 15);
-            g.MakeMove(1, 11);
-            g.MakeMove(0, 15);
-            g.MakeMove(1, 15);
-            g.MakeMove(5, 14);
             g.MakeMove(1, 18);
             g.MakeMove(0, 17);
+            g.MakeMove(5, 14);
             g.MakeMove(4, 15);
-            Assert.AreEqual(RedundantMoveHelper.FillKoEyeMove(new GameTryMove(g, new Point(6, 18))), false);
-            Assert.AreEqual(GameHelper.GetTryMovesForGame(g).FirstOrDefault(t => t.Move.Equals(new Point(6, 18))) != null, true);
+            g.MakeMove(0, 11);
+            g.MakeMove(6, 18);
+            g.MakeMove(1, 11);
+            g.MakeMove(7, 18);
+            g.MakeMove(3, 3);
+            List<GameTryMove> tryMoves = GameHelper.GetTryMovesForGame(g);
+            Assert.AreEqual(RedundantMoveHelper.RedundantNonSuicidalMove(new GameTryMove(g, new Point(6, 14))), false);
+            Assert.AreEqual(tryMoves.FirstOrDefault(t => t.Move.Equals(new Point(6, 14))) != null, true);
         }
     }
 }
