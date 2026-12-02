@@ -857,7 +857,7 @@ namespace UnitTestProject
         {
             Game g = DailyGoProblems.Scenario_20261124_7();
             g.MakeMove(2, 16);
-            Assert.AreEqual(RedundantMoveHelper.RedundantNonSuicidalMove(new GameTryMove(g, new Point(1, 17))), false);
+            Assert.AreEqual(RedundantMoveHelper.NeutralPointAtKillMoveOnly(new GameTryMove(g, new Point(1, 17))), false);
             g.MakeMove(1, 17);
             g.MakeMove(1, 15);
             g.MakeMove(0, 15);
