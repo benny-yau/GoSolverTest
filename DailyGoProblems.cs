@@ -13024,6 +13024,63 @@ namespace UnitTestProject
             Assert.AreEqual(GameHelper.GetTryMovesForGame(g).FirstOrDefault(t => t.Move.Equals(new Point(0, 11))) != null, true);
         }
 
+        /*
+ 11 . X . . . . . . . . . . . . . . . . . 
+ 12 . . . . . . . . . . . . . . . . . . . 
+ 13 O X X X . . . . . . . . . . . . . . . 
+ 14 . O O X . . . . . . . . . . . . . . . 
+ 15 O . . O X . . . . . . . . . . . . . . 
+ 16 . O O O X . X . . . . . . . . . . . . 
+ 17 X X X O . X . . . . . . . . . . . . . 
+ 18 O . . O X . . . . . . . . . . . . . . 
+        */
+        [TestMethod]
+        public void DailyGoProblems_20261206_8()
+        {
+            var gi = new GameInfo(SurviveOrKill.Kill, Content.Black);
+            Game g = new Game(gi);
+            g.SetupMove(0, 13, Content.White);
+            g.SetupMove(0, 18, Content.White);
+            g.SetupMove(1, 11, Content.Black);
+            g.SetupMove(1, 13, Content.Black);
+            g.SetupMove(1, 14, Content.White);
+            g.SetupMove(1, 16, Content.White);
+            g.SetupMove(2, 13, Content.Black);
+            g.SetupMove(2, 14, Content.White);
+            g.SetupMove(3, 13, Content.Black);
+            g.SetupMove(3, 14, Content.Black);
+            g.SetupMove(3, 15, Content.White);
+            g.SetupMove(3, 17, Content.White);
+            g.SetupMove(4, 15, Content.Black);
+            g.SetupMove(4, 16, Content.Black);
+            g.SetupMove(4, 18, Content.Black);
+            g.SetupMove(5, 17, Content.Black);
+            g.SetupMove(6, 16, Content.Black);
+            g.GameInfo.targetPoints.Add(new Point(1, 16));
+            for (int x = 0; x <= 3; x++)
+            {
+                for (int y = 13; y <= 18; y++)
+                    gi.movablePoints.Add(new Point(x, y));
+            }
+            gi.movablePoints.Add(new Point(4, 17));
+            gi.movablePoints.Add(new Point(4, 18));
+            gi.movablePoints.Add(new Point(5, 18));
+            gi.killMovablePoints.AddRange(gi.movablePoints);
+            gi.killMovablePoints.Add(new Point(0, 12));
+            gi.killMovablePoints.Add(new Point(6, 18));
+            g.MakeMove(2, 17);
+            g.MakeMove(3, 16);
+            g.MakeMove(1, 17);
+            g.MakeMove(3, 18);
+            g.MakeMove(2, 15);
+            g.MakeMove(2, 16);
+            g.MakeMove(1, 15);
+            g.MakeMove(0, 15);
+            g.MakeMove(0, 17);
+            Assert.AreEqual(RedundantMoveHelper.SuicidalRedundantMove(new GameTryMove(g, new Point(0, 16))), false);
+            Assert.AreEqual(GameHelper.GetTryMovesForGame(g).FirstOrDefault(t => t.Move.Equals(new Point(1, 18))) != null, true);
+        }
+
         public static Game SearchAnswer(Game g)
         {
             Game.SearchAnswer = true;
