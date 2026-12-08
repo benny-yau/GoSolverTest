@@ -916,5 +916,49 @@ namespace UnitTestProject
             List<GameTryMove> tryMoves = GameHelper.GetTryMovesForGame(g);
             Assert.AreEqual(RedundantMoveHelper.SuicidalRedundantMove(new GameTryMove(g, new Point(1, 15))), true);
         }
+
+        /*
+ 11 . X . . . . . . . . . . . . . . . . . 
+ 12 . . . . . . . . . . . . . . . . . . . 
+ 13 O X X X . . . . . . . . . . . . . . . 
+ 14 . O O X . . . . . . . . . . . . . . . 
+ 15 . . . O X . . . . . . . . . . . . . . 
+ 16 . O . X X . X . . . . . . . . . . . . 
+ 17 . . O O . X . . . . . . . . . . . . . 
+ 18 O . . . X . . . . . . . . . . . . . .
+        */
+        [TestMethod]
+        public void SuicidalRedundantMoveTest_20261206_8()
+        {
+            Game g = DailyGoProblems.Scenario_20261206_8();
+            g.MakeMove(3, 16);
+            g.MakeMove(2, 17);
+            Assert.AreEqual(RedundantMoveHelper.SuicidalRedundantMove(new GameTryMove(g, new Point(1, 17))), false);
+            Assert.AreEqual(GameHelper.GetTryMovesForGame(g).FirstOrDefault(t => t.Move.Equals(new Point(1, 17))) != null, true);
+        }
+
+        /*
+ 13 . O . . . . . . . . . . . . . . . . . 
+ 14 . . . . . . . . . . . . . . . . . . . 
+ 15 X O O O O O O . . . . . . . . . . . . 
+ 16 . X X X X . . . . . . . . . . . . . . 
+ 17 O . X . X O O . . . . . . . . . . . . 
+ 18 . X . O . X . . . . . . . . . . . . . 
+         */
+        [TestMethod]
+        public void SuicidalRedundantMoveTest_Scenario_Corner_A128()
+        {
+            Scenario s = new Scenario();
+            Game g = s.Scenario_Corner_A128();
+            g.MakeMove(2, 18);
+            g.MakeMove(2, 17);
+            g.MakeMove(3, 18);
+            g.MakeMove(1, 18);
+            g.MakeMove(0, 17);
+            g.MakeMove(5, 18);
+            g.MakeMove(3, 18);
+            List<GameTryMove> tryMoves = GameHelper.GetTryMovesForGame(g);
+            Assert.AreEqual(RedundantMoveHelper.SuicidalRedundantMove(new GameTryMove(g, new Point(2, 18))), true);
+        }
     }
 }
