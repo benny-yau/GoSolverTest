@@ -13347,6 +13347,69 @@ namespace UnitTestProject
             Assert.AreEqual(GameHelper.GetTryMovesForGame(g).FirstOrDefault(t => t.Move.Equals(new Point(0, 16))) != null, true);
         }
 
+        /*
+ 13 . X . . . . . . . . . . . . . . . . . 
+ 14 . X . X X . . . . . . . . . . . . . . 
+ 15 X . O O X . X X X X . . . . . . . . . 
+ 16 X O . X O O O O O X . . . . . . . . . 
+ 17 . X O X O O X X O X . . . . . . . . . 
+ 18 . . O . . . X . X . . . . . . . . . .
+        */
+        [TestMethod]
+        public void DailyGoProblems_20261228_7()
+        {
+            var gi = new GameInfo(SurviveOrKill.Kill, Content.Black);
+            Game g = new Game(gi);
+            g.SetupMove(0, 15, Content.Black);
+            g.SetupMove(0, 16, Content.Black);
+            g.SetupMove(1, 13, Content.Black);
+            g.SetupMove(1, 14, Content.Black);
+            g.SetupMove(1, 16, Content.White);
+            g.SetupMove(1, 17, Content.Black);
+            g.SetupMove(2, 15, Content.White);
+            g.SetupMove(2, 17, Content.White);
+            g.SetupMove(2, 18, Content.White);
+            g.SetupMove(3, 14, Content.Black);
+            g.SetupMove(3, 15, Content.White);
+            g.SetupMove(3, 16, Content.Black);
+            g.SetupMove(3, 17, Content.Black);
+            g.SetupMove(4, 14, Content.Black);
+            g.SetupMove(4, 15, Content.Black);
+            g.SetupMove(4, 16, Content.White);
+            g.SetupMove(4, 17, Content.White);
+            g.SetupMove(5, 16, Content.White);
+            g.SetupMove(5, 17, Content.White);
+            g.SetupMove(6, 15, Content.Black);
+            g.SetupMove(6, 16, Content.White);
+            g.SetupMove(6, 17, Content.Black);
+            g.SetupMove(6, 18, Content.Black);
+            g.SetupMove(7, 15, Content.Black);
+            g.SetupMove(7, 16, Content.White);
+            g.SetupMove(7, 17, Content.Black);
+            g.SetupMove(8, 15, Content.Black);
+            g.SetupMove(8, 16, Content.White);
+            g.SetupMove(8, 17, Content.White);
+            g.SetupMove(8, 18, Content.Black);
+            g.SetupMove(9, 15, Content.Black);
+            g.SetupMove(9, 16, Content.Black);
+            g.SetupMove(9, 17, Content.Black);
+            g.GameInfo.targetPoints.Add(new Point(4, 17));
+            for (int x = 0; x <= 9; x++)
+            {
+                for (int y = 16; y <= 18; y++)
+                    gi.movablePoints.Add(new Point(x, y));
+            }
+            gi.movablePoints.Add(new Point(0, 15));
+            gi.movablePoints.Add(new Point(1, 15));
+            gi.movablePoints.Add(new Point(0, 14));
+            gi.killMovablePoints.AddRange(gi.movablePoints);
+            gi.killMovablePoints.Add(new Point(0, 13));
+            gi.killMovablePoints.Add(new Point(5, 15));
+            gi.killMovablePoints.Add(new Point(10, 18));
+            Assert.AreEqual(ImmovableHelper.PreAtariMove(new GameTryMove(g, new Point(5, 15))), true);
+            Assert.AreEqual(GameHelper.GetTryMovesForGame(g).FirstOrDefault(t => t.Move.Equals(new Point(5, 15))) != null, true);
+        }
+
         public static Game SearchAnswer(Game g)
         {
             Game.SearchAnswer = true;
