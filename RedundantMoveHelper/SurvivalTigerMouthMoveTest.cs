@@ -2659,6 +2659,32 @@ namespace UnitTestProject
             Assert.AreEqual(RedundantMoveHelper.RedundantTigerMouthMove(new GameTryMove(g, new Point(0, 17))), false);
             Assert.AreEqual(tryMoves.FirstOrDefault(t => t.Move.Equals(new Point(0, 17))) != null, true);
         }
+
+        /*
+ 14 . . . . . . . X X . . . . . . . . . . 
+ 15 . . . X X X X O O X . . . . . . . . . 
+ 16 . . X O O O O O . O X . . . . . . . . 
+ 17 . . X O X X X O O O X . X . . . . . . 
+ 18 . . . X . . . . . . . . . . . . . . .
+         */
+        [TestMethod]
+        public void RedundantTigerMouthMove_Scenario_TianLongTu_Q17132()
+        {
+            Scenario s = new Scenario();
+            Game g = s.Scenario_TianLongTu_Q17132();
+            g.MakeMove(8, 16);
+            g.MakeMove(7, 16);
+            g.MakeMove(4, 17);
+            g.MakeMove(9, 16);
+            g.MakeMove(6, 17);
+            g.MakeMove(7, 17);
+            g.MakeMove(5, 17);
+            g.MakeMove(4, 16);
+            g.MakeMove(3, 18);
+            List<GameTryMove> tryMoves = GameHelper.GetTryMovesForGame(g);
+            Assert.AreEqual(RedundantMoveHelper.RedundantTigerMouthMove(new GameTryMove(g, new Point(4, 18))), false);
+            Assert.AreEqual(tryMoves.FirstOrDefault(t => t.Move.Equals(new Point(4, 18))) != null, true);
+        }
     }
 }
 
