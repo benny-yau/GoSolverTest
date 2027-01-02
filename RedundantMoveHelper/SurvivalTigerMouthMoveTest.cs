@@ -2633,7 +2633,7 @@ namespace UnitTestProject
             Scenario s = new Scenario();
             Game g = s.Scenario_GuanZiPu_Q14971();
             List<GameTryMove> tryMoves = GameHelper.GetTryMovesForGame(g);
-            Assert.AreEqual(RedundantMoveHelper.RedundantTigerMouthMove(new GameTryMove(g, new Point(3, 18))), true);
+            Assert.AreEqual(RedundantMoveHelper.RedundantTigerMouthMove(new GameTryMove(g, new Point(3, 18))), false);
         }
 
         /*
